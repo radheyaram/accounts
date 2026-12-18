@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: accounts
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    servlet:
+      path: /api
+#  sql:
+#    init:
+#      mode: always
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/account}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:Radheya143}
+    driver-class-name: "org.postgresql.Driver"
+logging:
+  pattern:
+    console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
