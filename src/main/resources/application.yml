@@ -3,6 +3,10 @@ server:
 spring:
   application:
     name: accounts
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:prod}
+  config:
+    import: "optional:configserver:http://localhost:8071/"
   jpa:
     show-sql: true
     properties:
@@ -10,17 +14,18 @@ spring:
         format_sql: true
     hibernate:
       ddl-auto: validate
-  mvc:
-    servlet:
-      path: /api
-#  sql:
-#    init:
-#      mode: always
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/account}
     username: ${DATABASE_USERNAME:postgres}
     password: ${DATABASE_PASSWORD:Radheya143}
     driver-class-name: "org.postgresql.Driver"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh
+
 logging:
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
+
