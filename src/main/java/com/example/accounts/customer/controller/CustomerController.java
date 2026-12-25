@@ -1,5 +1,6 @@
 package com.example.accounts.customer.controller;
 
+import com.example.accounts.common.dto.AccountsContactInfoDto;
 import com.example.accounts.customer.dto.RequestCustomerDto;
 import com.example.accounts.customer.dto.ResponseCustomerDto;
 import com.example.accounts.customer.service.ICustomerService;
@@ -23,7 +24,7 @@ public class CustomerController {
     private final Environment environment;
     @Value("${image.version}")
     private  String imageVersion ;
-
+    private final AccountsContactInfoDto accountsContactInfoDto;
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ResponseCustomerDto> createCustomer(@Valid @RequestBody RequestCustomerDto requestCustomerDto) {
         ResponseCustomerDto savedCustomerDto = customerService.createCustomer(requestCustomerDto);
@@ -38,6 +39,11 @@ public class CustomerController {
     @GetMapping("/build-info")
     public ResponseEntity<String> getImageVersion() {
         return ResponseEntity.ok(imageVersion);
+    }
+
+    @GetMapping("/contact-info")
+    public ResponseEntity<AccountsContactInfoDto> getAccountsContactInfo() {
+        return ResponseEntity.ok(accountsContactInfoDto);
     }
 
 }

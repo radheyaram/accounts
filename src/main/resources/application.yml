@@ -30,3 +30,8 @@ accounts:
   onCallSupport:
     - (333) 333-1234
     - (333) 333-1345
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
