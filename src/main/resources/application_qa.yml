@@ -1,0 +1,11 @@
+image:
+  version: "2.0"
+
+accounts:
+  message: "Welcome to RamuBank accounts related QA APIs"
+  contactDetails:
+    name: "QA support team"
+    email: "qa-support@ramubank.com"
+  onCallSupport:
+    - "(333) 333-2001"
+    - "(333) 333-2002"
