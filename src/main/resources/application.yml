@@ -19,3 +19,14 @@ logging:
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
 
+image:
+  version: "1.0"
+
+accounts:
+  message: "Welcome to RamuBank accounts related local APIs "
+  contactDetails:
+    name: "developers"
+    email: "developers@gmaol.com"
+  onCallSupport:
+    - (333) 333-1234
+    - (333) 333-1345

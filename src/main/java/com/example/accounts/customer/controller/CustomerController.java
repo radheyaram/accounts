@@ -5,10 +5,14 @@ import com.example.accounts.customer.dto.ResponseCustomerDto;
 import com.example.accounts.customer.service.ICustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -16,6 +20,9 @@ import org.springframework.web.bind.annotation.*;
 public class CustomerController {
 
     private final ICustomerService customerService;
+    private final Environment environment;
+    @Value("${image.version}")
+    private  String imageVersion ;
 
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ResponseCustomerDto> createCustomer(@Valid @RequestBody RequestCustomerDto requestCustomerDto) {
@@ -23,5 +30,14 @@ public class CustomerController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedCustomerDto);
     }
 
+    @GetMapping("/greeting")
+    public ResponseEntity<Map<String,String>> getGreeting() {
+        return ResponseEntity.ok(Map.of("greeting", environment.getProperty("HELLO_WORLD", "Hello World!")));
+    }
+
+    @GetMapping("/build-info")
+    public ResponseEntity<String> getImageVersion() {
+        return ResponseEntity.ok(imageVersion);
+    }
 
 }
