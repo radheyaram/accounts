@@ -7,22 +7,23 @@ import com.example.accounts.customer.service.ICustomerService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/customers")
 @RequiredArgsConstructor
+@RefreshScope
 public class CustomerController {
 
     private final ICustomerService customerService;
     private final Environment environment;
-    @Value("${image.version}")
+    @Value("${build.version}")
     private  String imageVersion ;
     private final AccountsContactInfoDto accountsContactInfoDto;
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -45,5 +46,4 @@ public class CustomerController {
     public ResponseEntity<AccountsContactInfoDto> getAccountsContactInfo() {
         return ResponseEntity.ok(accountsContactInfoDto);
     }
-
 }
